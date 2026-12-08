@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Examen1B.ReporteRechazosPage"
+             Title="Reporte de rechazos">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="10" RowSpacing="8">
+        <VerticalStackLayout Spacing="6">
+            <Label Text="REPORTE DE RECHAZOS" FontSize="24" HorizontalOptions="Center" />
+            <Label x:Name="TotalLabel" FontAttributes="Bold" />
+            <Label x:Name="PorCausaLabel" />
+            <Label x:Name="PorCosechadorLabel" />
+        </VerticalStackLayout>
+
+        <CollectionView
+            Grid.Row="1"
+            x:Name="RechazosCollectionView"
+            EmptyView="No hay bonches rechazados">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout Padding="5">
+                        <Label Text="{Binding Titulo}" FontAttributes="Bold" />
+                        <Label Text="{Binding Subtitulo}" FontSize="12" />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="2" x:Name="cmdVolver" Text="Volver a la Lista de Cajas" Clicked="cmdVolver_Clicked" />
+    </Grid>
+
+</ContentPage>

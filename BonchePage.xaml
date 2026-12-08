@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Examen1B.BonchePage"
+             Title="Bonche">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="10" Spacing="6">
+            <Label Text="REGISTRO DE BONCHE" FontSize="24" HorizontalOptions="Center" />
+            <Label x:Name="CajaLabel" FontAttributes="Bold" />
+
+            <Label Text="Id" />
+            <Entry x:Name="IdEntry" IsReadOnly="True" Placeholder="Se asigna al crear el bonche" />
+
+            <Label Text="Variedad" />
+            <Picker x:Name="VariedadPicker" Title="Seleccione la variedad" SelectedIndexChanged="VariedadPicker_SelectedIndexChanged" />
+            <Label x:Name="RangoLabel" FontSize="12" />
+
+            <Label Text="Bloque" />
+            <Entry x:Name="BloqueEntry" Placeholder="Ingrese el bloque" />
+
+            <Label Text="Cosechador" />
+            <Entry x:Name="CosechadorEntry" Placeholder="Ingrese el cosechador" />
+
+            <Label Text="Longitud (cm)" />
+            <Entry x:Name="LongitudEntry" Placeholder="Ingrese la longitud en cm" Keyboard="Numeric" TextChanged="LongitudEntry_TextChanged" />
+
+            <Label x:Name="TallosLabel" FontAttributes="Bold" />
+
+            <HorizontalStackLayout>
+                <CheckBox x:Name="RechazadoCheckBox" CheckedChanged="RechazadoCheckBox_CheckedChanged" />
+                <Label Text="Rechazado" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Label x:Name="CausaRechazoLabel" Text="Causa del rechazo" IsVisible="False" />
+            <Picker x:Name="CausaRechazoPicker" Title="Seleccione la causa" IsVisible="False">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Botrytis</x:String>
+                        <x:String>Tallo torcido</x:String>
+                        <x:String>Cabeza pequeña</x:String>
+                        <x:String>Maltrato mecánico</x:String>
+                        <x:String>Plagas</x:String>
+                        <x:String>Fuera de punto de corte</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <Button x:Name="cmdCrear" Text="Insertar Bonche" Clicked="cmdCrear_Clicked" />
+            <Button x:Name="cmdActualizar" Text="Actualizar Bonche" Clicked="cmdActualizar_Clicked" />
+            <Button x:Name="cmdBorrar" Text="Borrar Bonche" Clicked="cmdBorrar_Clicked" />
+            <Button x:Name="cmdVolver" Text="Volver al Detalle de la Caja" Clicked="cmdVolver_Clicked" />
+            
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
